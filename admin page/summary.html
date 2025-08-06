@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transaction Summary</title>
+    <link rel="stylesheet" href="summary.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <!-- Menu Toggle -->
+    <input type="checkbox" id="menu-toggle" />
+
+    <!-- Hamburger Menu Icon -->
+    <label for="menu-toggle" class="menu-icon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <!-- Sidebar Menu -->
+    <nav class="menu">
+      <ul>
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="midbal.html">📈 Merchant Summary</a></li>
+        <li><a href="daily.html">📄 Daily Transaction</a></li>
+        <li><a href="admin.html">⚙️ Admin Panel</a></li>
+      </ul>
+      <div class="logout-container">
+        <button class="logout-button" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Header with Logo -->
+      <header class="header">
+        <div class="logo-container">
+          <h2>Transaction Summary</h2>
+        </div>
+        <img src="images/palogo3.png" alt="Payment Asia Logo" class="logo" />
+      </header>
+
+      <!-- Filters Section -->
+      <div class="filters-section">
+        <div class="filter-group">
+          <label for="transaction-type">Transaction Type:</label>
+          <select id="transaction-type">
+            <option value="all">All</option>
+            <option value="deposit">Deposit</option>
+            <option value="withdrawal">Withdrawal</option>
+            <option value="settlement">Settlement</option>
+            <option value="topup">Topup</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="merchant-id">Merchant ID:</label>
+          <select id="merchant-id">
+            <option value="">Select Merchant ID</option>
+            <option value="2021-NUVEI010IFX">2021-NUVEI010IFX</option>
+            <option value="2021-NUVEI011XM">2021-NUVEI011XM</option>
+            <option value="2021-NUVEI017OND">2021-NUVEI017OND</option>
+            <option value="2021-NUVEI020XTR">2021-NUVEI020XTR</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="currency">Currency:</label>
+          <select id="currency">
+            <option value="all">All</option>
+            <option value="MYR">MYR</option>
+            <option value="IDR">IDR</option>
+            <option value="PHP">PHP</option>
+            <option value="USD">USD</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="date-range">Date Range:</label>
+          <input type="date" id="start-date" />
+          <span>to</span>
+          <input type="date" id="end-date" />
+        </div>
+
+        <div class="filter-actions">
+          <button class="refresh-btn">
+            <i class="fas fa-sync-alt"></i> Refresh
+          </button>
+          <button class="export-btn">
+            <i class="fas fa-file-export"></i> Export Report
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="summary-cards">
+        <div class="summary-card">
+          <h4>Deposit</h4>
+          <div class="big-text">0.00</div>
+        </div>
+        <div class="summary-card">
+          <h4>Withdrawal</h4>
+          <div class="big-text">0.00</div>
+        </div>
+        <div class="summary-card">
+          <h4>Settlements</h4>
+          <div class="big-text">0.00</div>
+        </div>
+        <div class="summary-card">
+          <h4>Top Ups</h4>
+          <div class="big-text">0.00</div>
+        </div>
+        <div class="summary-card highlight">
+          <h4>Available Balance</h4>
+          <div class="big-text">0.00</div>
+          <div class="update-time">Updated At: 2025-08-06 09:16:07</div>
+        </div>
+      </div>
+
+      <!-- Status Cards -->
+      <div class="status-cards">
+        <div class="status-card success" data-status="success">
+          <h5>Successful</h5>
+          <div class="status-value">0</div>
+        </div>
+        <div class="status-card pending" data-status="pending">
+          <h5>Pending</h5>
+          <div class="status-value">0</div>
+        </div>
+        <div class="status-card refund" data-status="refund">
+          <h5>Refund</h5>
+          <div class="status-value">0</div>
+        </div>
+        <div class="status-card rejected" data-status="rejected">
+          <h5>Rejected</h5>
+          <div class="status-value">0</div>
+        </div>
+        <div class="status-card canceled" data-status="canceled">
+          <h5>Canceled</h5>
+          <div class="status-value">0</div>
+        </div>
+        <div class="status-card failed" data-status="failed">
+          <h5>Failed</h5>
+          <div class="status-value">0</div>
+        </div>
+      </div>
+
+
+<div class="transactions-table">
+  <h4 id="transaction-header">Recent Transactions</h4>
+  <table>
+    <thead>
+      <tr>
+        <th>Merchant Code</th>
+        <th>Provider Reference</th>
+        <th>Transaction Token</th>
+        <th>Currency</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Timestamp</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td colspan="7" class="no-data">No transactions found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  function logout() {
+    alert("You have been logged out.");
+  }
+
+  // Transaction type filter functionality
+  document.getElementById('transaction-type').addEventListener('change', function() {
+    const selectedValue = this.value;
+    const headerElement = document.getElementById('transaction-header');
+    let headerText = 'Recent Transactions';
+    
+    // Map filter values to header text
+    const headerMap = {
+      'all': 'All Transactions',
+      'deposit': 'Deposit Transactions',
+      'withdrawal': 'Withdrawal Transactions',
+      'settlement': 'Settlement Transactions',
+      'topup': 'Topup Transactions'
+    };
+    
+    // Update the header text
+    if (headerMap[selectedValue]) {
+      headerText = headerMap[selectedValue];
+    }
+    
+    headerElement.textContent = headerText;
+    console.log("Filter changed to:", selectedValue);
+  });
+
+  // Status cards selection functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    const statusCards = document.querySelectorAll('.status-card');
+    
+    statusCards.forEach(card => {
+      card.addEventListener('click', function() {
+        // Remove active class from all cards
+        statusCards.forEach(c => {
+          c.classList.remove('active');
+          c.style.transform = 'translateY(0)';
+        });
+        
+        // Add active class to clicked card and lift it up
+        this.classList.add('active');
+        this.style.transform = 'translateY(-5px)';
+        
+        // Get the selected status
+        const selectedStatus = this.dataset.status;
+        console.log(`Selected status: ${selectedStatus}`);
+      
+      });
+    });
+
+
+  });
+
+ 
+  function filterTableByStatus(status) {
+    const rows = document.querySelectorAll('.transactions-table tbody tr');
+    rows.forEach(row => {
+      if (status === 'all' || row.dataset.status === status) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+</script>
+  </body>
+</html>

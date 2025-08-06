@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PA Merchant Details</title>
+    <link
+      href="https://fonts.googleapis.com/css?family=Poppins&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="merchantreg.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="menu-toggle" />
+    <label for="menu-toggle" class="menu-icon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="menu">
+      <ul>
+        <li>
+          <a href="Desktop/user/dashboard/dashboard.html">📊 Dashboard</a>
+        </li>
+        <li><a href="user/summary.html">📈 Merchant Summary</a></li>
+        <li><a href="user/reports.html">📄 Daily Transaction</a></li>
+        <li><a href="user/midinfo.html">ℹ️ Merchant Info</a></li>
+        <li><a href="user/merchantreg.html">➕ Merchant Registration</a></li>
+        <li><a href="user/onboarding.html">✅ Onboarding</a></li>
+        <li><a href="user/admin.html">⚙️ Admin Panel</a></li>
+      </ul>
+      <div class="logout-container">
+        <button class="logout-button" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="main-content">
+      <!-- Header with Logo -->
+      <header class="header">
+        <div class="logo-container">
+          <h2>Welcome User,</h2>
+        </div>
+        <img src="images/palogo3.png" alt="Company Logo" class="logo" />
+      </header>
+
+      <main>
+        <section class="form-section">
+          <h1 class="form-title">Merchant Account Details</h1>
+
+          <form>
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="merchant-name">Merchant Name</label>
+                <input
+                  type="text"
+                  id="merchant-name"
+                  class="input-field"
+                  placeholder="Enter merchant name"
+                />
+              </div>
+              <div class="form-row">
+                <label for="solution">Solution</label>
+                <input
+                  type="text"
+                  id="solution"
+                  class="input-field"
+                  placeholder="Enter solution"
+                />
+              </div>
+              <div class="form-row">
+                <label for="currency">Currency</label>
+                <input
+                  type="text"
+                  id="currency"
+                  class="input-field"
+                  placeholder="Enter currency"
+                />
+              </div>
+              <div class="form-row">
+                <label for="entity">Entity</label>
+                <input
+                  type="text"
+                  id="entity"
+                  class="input-field"
+                  placeholder="Enter entity"
+                />
+              </div>
+              <div class="form-row">
+                <label for="merchant-type">Merchant Type</label>
+                <input
+                  type="text"
+                  id="merchant-type"
+                  class="input-field"
+                  placeholder="Enter merchant type"
+                />
+              </div>
+              <div class="form-row">
+                <label for="license">License</label>
+                <input
+                  type="text"
+                  id="license"
+                  class="input-field"
+                  placeholder="Enter license"
+                />
+              </div>
+              <div class="form-row">
+                <label for="merchant-industry">Merchant Industry</label>
+                <input
+                  type="text"
+                  id="merchant-industry"
+                  class="input-field"
+                  placeholder="Enter industry"
+                />
+              </div>
+              <div class="form-row">
+                <label for="website">Website</label>
+                <input
+                  type="url"
+                  id="website"
+                  class="input-field"
+                  placeholder="Enter website URL"
+                />
+              </div>
+              <div class="form-row">
+                <label for="assigned-person">Assigned Person</label>
+                <input
+                  type="text"
+                  id="assigned-person"
+                  class="input-field"
+                  placeholder="Enter assigned person"
+                />
+              </div>
+              <div class="form-row">
+                <label for="kyc">KYC Docs Uploaded (Y/N)</label>
+                <input
+                  type="text"
+                  id="kyc"
+                  class="input-field"
+                  placeholder="Y or N"
+                />
+              </div>
+
+              <!-- Added Fields -->
+              <div class="form-row">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  class="input-field"
+                  placeholder="Enter email"
+                />
+              </div>
+              <div class="form-row">
+                <label for="company">Company</label>
+                <input
+                  type="text"
+                  id="company"
+                  class="input-field"
+                  placeholder="Enter company name"
+                />
+              </div>
+              <div class="form-row">
+                <label for="mid">MID Selection</label>
+                <select id="mid" class="input-field">
+                  <option value="MID1">MID1</option>
+                  <option value="MID2">MID2</option>
+                  <option value="MID3">MID3</option>
+                  <option value="MID4">MID4</option>
+                  <option value="MID5">MID5</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn submit-btn">Submit</button>
+              <button type="reset" class="btn cancel-btn">Cancel</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

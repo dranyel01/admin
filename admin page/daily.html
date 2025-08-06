@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merchant Ledger</title>
+    <link rel="stylesheet" href="daily.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="menu-toggle" />
+    <label for="menu-toggle" class="menu-icon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="menu">
+      <ul>
+        <li>
+          <a href="dashboard.html">📊 Dashboard</a>
+        </li>
+        <li><a href="midbal.html">📈 Merchant Summary</a></li>
+        <li><a href="daily.html">📄 Daily Transaction</a></li>
+        <li><a href="admin.html">⚙️ Admin Panel</a></li>
+      </ul>
+      <div class="logout-container">
+        <button class="logout-button" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="main-content">
+      <!-- Header with Logo -->
+      <header class="header">
+        <div class="logo-container">
+          <h2>Welcome User,</h2>
+        </div>
+        <img src="images/palogo3.png" alt="Company Logo" class="logo" />
+      </header>
+
+    <div class="container">
+      <h3>Daily Transaction Report</h3>
+
+      <form onsubmit="event.preventDefault(); searchMerchant();">
+        <div class="form-grid">
+          <div class="form-column">
+            <label for="MID">Merchant ID</label>
+            <select id="MID" class="input-field">
+              <option value="" disabled selected>Please Select MID</option>
+              <option value="2020-FBS">2020-FBS</option>
+              <option value="2024-FXPROSC">2024-FXPROSC</option>
+              <option value="2024-XMMUFPX">2024-XMMUFPX</option>
+            </select>
+
+            <label for="provider">Provider</label>
+            <select id="provider" class="input-field">
+              <option value="" disabled selected>Please Select Provider</option>
+              <option value="dragonpay">Dragonpay</option>
+              <option value="gate8fpx">Gate8FPX</option>
+              <option value="vnpay">Vnpay</option>
+            </select>
+          </div>
+
+          <div class="form-column">
+            <label for="currency">Currency</label>
+            <select id="currency" class="input-field">
+              <option value="" disabled selected>Please Select Currency</option>
+              <option value="php">PHP</option>
+              <option value="myr">MYR</option>
+              <option value="vnd">VND</option>
+            </select>
+
+            <label for="month">Month</label>
+            <select id="year" class="input-field">
+              <option value="" disabled selected>Please Select Month</option>
+              <option value="january">January 2025</option>
+              <option value="february">February 2025</option>
+              <option value="march">March 2025</option>
+              <option value="april">April 2025</option>
+              <option value="may">May 2025</option>
+              <option value="june">June 2025</option>
+              <option value="july">July 2025</option>
+              <option value="august">August 2025</option>
+              <option value="septmenber">September 2025</option>
+              <option value="october">October 2025</option>
+              <option value="november">November 2025</option>
+              <option value="december">December 2025</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row button-container">
+          <button type="submit" class="search-button">Search</button>
+          <button type="button" class="reset-button" onclick="resetForm()">
+            Reset
+          </button>
+          <button type="button" class="export-button" onclick="exportToExcel()">
+            Export XLS
+          </button>
+        </div>
+      </form>
+
+      <div class="table-container">
+        <table class="results" id="search-results">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Deposit Count</th>
+              <th>Deposit</th>
+              <th>Deposit Fee</th>
+              <th>Withdrawal Count</th>
+              <th>Withdrawal</th>
+              <th>Withdrawal Fee</th>
+              <th>Settlement Count</th>
+              <th>Settlement</th>
+              <th>Settlement Fee</th>
+              <th>Topup Count</th>
+              <th>Topup</th>
+              <th>Topup Fee</th>
+              <th>Running Balance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>January 1 2025</td>
+              <td>50</td>
+              <td>₱250,000</td>
+              <td>₱2,500</td>
+              <td>30</td>
+              <td>₱120,000</td>
+              <td>₱1,200</td>
+              <td>15</td>
+              <td>₱75,000</td>
+              <td>750</td>
+              <td>10</td>
+              <td>₱50,000</td>
+              <td>₱500</td>
+              <td>₱600,000</td>
+            </tr>
+            <tr>
+              <td>January 2 2025</td>
+              <td>50</td>
+              <td>₱250,000</td>
+              <td>₱2,500</td>
+              <td>30</td>
+              <td>₱120,000</td>
+              <td>₱1,200</td>
+              <td>15</td>
+              <td>₱75,000</td>
+              <td>750</td>
+              <td>10</td>
+              <td>₱50,000</td>
+              <td>₱500</td>
+              <td>₱600,000</td>
+            </tr>
+            <tr>
+              <td>January 3 2025</td>
+              <td>50</td>
+              <td>₱250,000</td>
+              <td>₱2,500</td>
+              <td>30</td>
+              <td>₱120,000</td>
+              <td>₱1,200</td>
+              <td>15</td>
+              <td>₱75,000</td>
+              <td>750</td>
+              <td>10</td>
+              <td>₱50,000</td>
+              <td>₱500</td>
+              <td>₱600,000</td>
+            </tr>
+            <tr>
+              <td>January 4 2025</td>
+              <td>50</td>
+              <td>₱250,000</td>
+              <td>₱2,500</td>
+              <td>30</td>
+              <td>₱120,000</td>
+              <td>₱1,200</td>
+              <td>15</td>
+              <td>₱75,000</td>
+              <td>750</td>
+              <td>10</td>
+              <td>₱50,000</td>
+              <td>₱500</td>
+              <td>₱600,000</td>
+            </tr>
+            <tr>
+              <td>January 5 2025</td>
+              <td>50</td>
+              <td>₱250,000</td>
+              <td>₱2,500</td>
+              <td>30</td>
+              <td>₱120,000</td>
+              <td>₱1,200</td>
+              <td>15</td>
+              <td>₱75,000</td>
+              <td>750</td>
+              <td>10</td>
+              <td>₱50,000</td>
+              <td>₱500</td>
+              <td>₱600,000</td>
+            </tr>
+            <tr>
+              <td>January 6 2025</td>
+              <td>50</td>
+              <td>₱250,000</td>
+              <td>₱2,500</td>
+              <td>30</td>
+              <td>₱120,000</td>
+              <td>₱1,200</td>
+              <td>15</td>
+              <td>₱75,000</td>
+              <td>750</td>
+              <td>10</td>
+              <td>₱50,000</td>
+              <td>₱500</td>
+              <td>₱600,000</td>
+            </tr>
+            <tr>
+              <td>January 7 2025</td>
+              <td>50</td>
+              <td>₱250,000</td>
+              <td>₱2,500</td>
+              <td>30</td>
+              <td>₱120,000</td>
+              <td>₱1,200</td>
+              <td>15</td>
+              <td>₱75,000</td>
+              <td>750</td>
+              <td>10</td>
+              <td>₱50,000</td>
+              <td>₱500</td>
+              <td>₱600,000</td>
+            </tr>
+            <tr>
+              <td>January 8 2025</td>
+              <td>50</td>
+              <td>₱250,000</td>
+              <td>₱2,500</td>
+              <td>30</td>
+              <td>₱120,000</td>
+              <td>₱1,200</td>
+              <td>15</td>
+              <td>₱75,000</td>
+              <td>750</td>
+              <td>10</td>
+              <td>₱50,000</td>
+              <td>₱500</td>
+              <td>₱600,000</td>
+            </tr>
+            <tr>
+              <td>January 9 2025</td>
+              <td>50</td>
+              <td>₱250,000</td>
+              <td>₱2,500</td>
+              <td>30</td>
+              <td>₱120,000</td>
+              <td>₱1,200</td>
+              <td>15</td>
+              <td>₱75,000</td>
+              <td>750</td>
+              <td>10</td>
+              <td>₱50,000</td>
+              <td>₱500</td>
+              <td>₱600,000</td>
+            </tr>
+            <tr>
+              <td>January 10 2025</td>
+              <td>50</td>
+              <td>₱250,000</td>
+              <td>₱2,500</td>
+              <td>30</td>
+              <td>₱120,000</td>
+              <td>₱1,200</td>
+              <td>15</td>
+              <td>₱75,000</td>
+              <td>750</td>
+              <td>10</td>
+              <td>₱50,000</td>
+              <td>₱500</td>
+              <td>₱600,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

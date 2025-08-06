@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merchant Info</title>
+    <link rel="stylesheet" href="midinfo.css" />
+  </head>
+  <body>
+    <!-- Start Wrapper -->
+    <div class="wrapper">
+      <input type="checkbox" id="menu-toggle" />
+      <label for="menu-toggle" class="menu-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="menu">
+        <ul>
+          <li>
+            <a href="dashboard.html">📊 Dashboard</a>
+          </li>
+          <li><a href="midbal.html">📈 Merchant Summary</a></li>
+          <li><a href="daily.html">📄 Daily Transaction</a></li>
+          <li><a href="midinfo.html">ℹ️ Merchant Info</a></li>
+          <li>
+            <a href="merchantreg.html">➕ Merchant Registration</a>
+          </li>
+          <li><a href="onboard.html">✅ Onboarding</a></li>
+          <li><a href="admin.html">⚙️ Admin Panel</a></li>
+        </ul>
+        <div class="logout-container">
+          <button class="logout-button" onclick="logout()">Logout</button>
+        </div>
+      </nav>
+
+      <div class="main-content">
+        <!-- Header with Logo -->
+        <header class="header">
+          <div class="logo-container">
+            <h2>Welcome User,</h2>
+          </div>
+          <img src="images/palogo3.png" alt="Company Logo" class="logo" />
+        </header>
+
+        <div class="container1">
+          <h3>Merchant Info</h3>
+
+          <form onsubmit="event.preventDefault(); searchMerchant();">
+            <div class="form-grid">
+              <div class="form-column">
+                <label for="MID">Company</label>
+                <select id="MID" class="input-field">
+                  <option value="" disabled selected>All</option>
+                  <option value="dragonpay">Company 1</option>
+                  <option value="gate8fpx">Company 2</option>
+                  <option value="vnpay">Company 3</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row button-container">
+              <button type="submit" class="search-button">Search</button>
+              <button type="button" class="reset-button" onclick="resetForm()">
+                Reset
+              </button>
+              <button type="button" class="update-button" onclick="resetForm()">
+                Update
+              </button>
+              <button
+                type="button"
+                class="export-button"
+                onclick="exportToExcel()"
+              >
+                Export XLS
+              </button>
+            </div>
+          </form>
+
+          <div class="table-container">
+            <table class="results" id="search-results">
+              <thead>
+                <tr>
+                  <th>MID</th>
+                  <th>Solutions</th>
+                  <th>Currency</th>
+                  <th>Entity</th>
+                  <th>Type</th>
+                  <th>License</th>
+                  <th>Vertical</th>
+                  <th>URL</th>
+                  <th>Contact Person</th>
+                  <th>Support Email</th>
+                  <th>Settlement Email</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2020-FBS</td>
+                  <td>DRAGONPAY</td>
+                  <td>PHP</td>
+                  <td>AUSTRILIA</td>
+                  <td>RESELLER</td>
+                  <td>ASIC</td>
+                  <td>FOREX</td>
+                  <td>www.example.com</td>
+                  <td>example contact</td>
+                  <td>example support email</td>
+                  <td>example settlement email</td>
+                </tr>
+                <tr>
+                  <td>2020-FBS</td>
+                  <td>DRAGONPAY</td>
+                  <td>PHP</td>
+                  <td>AUSTRILIA</td>
+                  <td>RESELLER</td>
+                  <td>ASIC</td>
+                  <td>FOREX</td>
+                  <td>www.example.com</td>
+                  <td>example contact</td>
+                  <td>example support email</td>
+                  <td>example settlement email</td>
+                </tr>
+                <tr>
+                  <td>2020-FBS</td>
+                  <td>DRAGONPAY</td>
+                  <td>PHP</td>
+                  <td>AUSTRILIA</td>
+                  <td>RESELLER</td>
+                  <td>ASIC</td>
+                  <td>FOREX</td>
+                  <td>www.example.com</td>
+                  <td>example contact</td>
+                  <td>example support email</td>
+                  <td>example settlement email</td>
+                </tr>
+                <tr>
+                  <td>2020-FBS</td>
+                  <td>DRAGONPAY</td>
+                  <td>PHP</td>
+                  <td>AUSTRILIA</td>
+                  <td>RESELLER</td>
+                  <td>ASIC</td>
+                  <td>FOREX</td>
+                  <td>www.example.com</td>
+                  <td>example contact</td>
+                  <td>example support email</td>
+                  <td>example settlement email</td>
+                </tr>
+                <tr>
+                  <td>2020-FBS</td>
+                  <td>DRAGONPAY</td>
+                  <td>PHP</td>
+                  <td>AUSTRILIA</td>
+                  <td>RESELLER</td>
+                  <td>ASIC</td>
+                  <td>FOREX</td>
+                  <td>www.example.com</td>
+                  <td>example contact</td>
+                  <td>example support email</td>
+                  <td>example settlement email</td>
+                </tr>
+                <tr>
+                  <td>2020-FBS</td>
+                  <td>DRAGONPAY</td>
+                  <td>PHP</td>
+                  <td>AUSTRILIA</td>
+                  <td>RESELLER</td>
+                  <td>ASIC</td>
+                  <td>FOREX</td>
+                  <td>www.example.com</td>
+                  <td>example contact</td>
+                  <td>example support email</td>
+                  <td>example settlement email</td>
+                </tr>
+                <tr>
+                  <td>2020-FBS</td>
+                  <td>DRAGONPAY</td>
+                  <td>PHP</td>
+                  <td>AUSTRILIA</td>
+                  <td>RESELLER</td>
+                  <td>ASIC</td>
+                  <td>FOREX</td>
+                  <td>www.example.com</td>
+                  <td>example contact</td>
+                  <td>example support email</td>
+                  <td>example settlement email</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- end of container1 -->
+      </div>
+      <!-- end of main-content -->
+    </div>
+    <!-- end of wrapper -->
+  </body>
+</html>

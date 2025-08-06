@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>User Management</title>
+      <link rel="stylesheet" href="solution.css" />
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+      />
+    </head>
+  </head>
+  <body>
+    <input type="checkbox" id="menu-toggle" />
+    <label for="menu-toggle" class="menu-icon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="menu">
+      <ul>
+        <li>
+          <a href="Desktop/user/dashboard/dashboard.html">📊 Dashboard</a>
+        </li>
+        <li><a href="user/summary.html">📈 Merchant Summary</a></li>
+        <li><a href="user/reports.html">📄 Daily Transaction</a></li>
+        <li><a href="user/midinfo.html">ℹ️ Merchant Info</a></li>
+        <li><a href="user/merchantreg.html">➕ Merchant Registration</a></li>
+        <li><a href="user/onboarding.html">✅ Onboarding</a></li>
+        <li><a href="user/admin.html">⚙️ Admin Panel</a></li>
+      </ul>
+      <div class="logout-container">
+        <button class="logout-button" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="main-content">
+      <!-- Header with Logo -->
+      <header class="header">
+        <div class="logo-container">
+          <h2>Solution</h2>
+        </div>
+        <img src="images/palogo3.png" alt="Company Logo" class="logo" />
+      </header>
+      </header>
+      <div class="form-section">
+        <h2 class="form-title">Solution Details</h2>
+        <form action="#">
+          <div class="form-grid">
+            <!-- 1st row -->
+            <div class="form-row">
+              <label for="merchant-name">Merchant Name</label>
+              <input
+                type="text"
+                id="merchant-name"
+                class="input-field"
+                placeholder="Enter Merchant Name"
+              />
+            </div>
+            <div class="form-row">
+              <label for="solution-opportunity-name"
+                >Solution Opportunity Name</label
+              >
+              <select id="solution-opportunity-name" class="input-field">
+                <option value="Asia Bank">Asia Bank</option>
+                <option value="Dragonpay">Dragonpay</option>
+                <option value="Durianpay">Durianpay</option>
+                <option value="FPX">FPX</option>
+                <option value="Shop2pay">Shop2pay</option>
+                <option value="VNPay">VNPay</option>
+                <option value="XPay">XPay</option>
+              </select>
+            </div>
+
+            <!-- 2nd row -->
+            <div class="form-row">
+              <label for="currency">Currency</label>
+              <select id="currency" class="input-field">
+                <option value="MYR">MYR</option>
+                <option value="IDR">IDR</option>
+                <option value="VND">VND</option>
+                <option value="PHP">PHP</option>
+                <option value="THB">THB</option>
+                <option value="INR">INR</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="payin-rate">Payin Rate</label>
+              <input
+                type="number"
+                id="payin-rate"
+                class="input-field"
+                placeholder="Enter Payin Rate"
+              />
+            </div>
+
+            <!-- 3rd row -->
+            <div class="form-row">
+              <label for="payout-rate">Payout Rate</label>
+              <input
+                type="number"
+                id="payout-rate"
+                class="input-field"
+                placeholder="Enter Payout Rate"
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="stage">Stage</label>
+              <input
+                type="text"
+                id="stage"
+                class="input-field"
+                placeholder="Enter Stage"
+              />
+            </div>
+
+            <!-- 4th row -->
+            <div class="form-row">
+              <label for="sub-status">Sub Status</label>
+              <input
+                type="text"
+                id="sub-status"
+                class="input-field"
+                placeholder="Enter Sub Status"
+              />
+            </div>
+            <div class="form-row">
+              <label for="vip-merchant">VIP Merchant (Y/N)</label>
+              <input
+                type="text"
+                id="vip-merchant"
+                class="input-field"
+                placeholder="Y or N"
+              />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn submit-btn">Submit</button>
+            <button type="reset" class="btn cancel-btn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Dashboard</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="dashboard.css" />
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <!-- Menu Toggle -->
+    <input type="checkbox" id="menu-toggle" />
+
+    <!-- Hamburger Menu Icon -->
+    <label for="menu-toggle" class="menu-icon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <!-- Sidebar Menu -->
+    <nav class="menu">
+      <ul>
+        <li>
+          <a href="dashboard.html">📊 Dashboard</a>
+        </li>
+        <li><a href="admin_page/midbal.html">📈 Merchant Summary</a></li>
+        <li><a href="daily.html">📄 Daily Transaction</a></li>
+        <li><a href="midinfo.html">ℹ️ Merchant Info</a></li>
+        <li><a href="merchantreg.html">➕ Merchant Registration</a></li>
+        <li><a href="onboarding.html">✅ Onboarding</a></li>
+        <li><a href="admin.html">⚙️ Admin Panel</a></li>
+      </ul>
+
+      <div class="logout-container">
+        <button class="logout-button" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Header with Logo -->
+      <header class="header">
+        <div class="logo-container">
+          <h2>My Dashboard</h2>
+        </div>
+        <img src="images/palogo3.png" alt="Company Logo" class="logo" />
+      </header>
+
+      <!-- Dashboard Container -->
+      <div class="dashboard-container">
+        <!-- Top Cards -->
+        <div class="top-cards">
+          <div class="card card-blue">
+            <h4>Total Deposit</h4>
+            <div class="big-text">135,000,000</div>
+            <div class="badge positive">11458</div>
+          </div>
+          <div class="card card-red">
+            <h4>Total Withdrawal</h4>
+            <div class="big-text">50,000,000</div>
+            <div class="badge negative">62</div>
+          </div>
+          <div class="card card-green">
+            <h4>Total Topup</h4>
+            <div class="big-text">30,000,000</div>
+            <div class="badge neutral">3</div>
+          </div>
+          <div class="card card-dark">
+            <h4>Total Settlement</h4>
+            <div class="big-text">80,000,000</div>
+            <div class="badge positive">8</div>
+          </div>
+        </div>
+
+        <!-- Middle Section -->
+        <div class="middle-section">
+          <!-- Deposit Chart -->
+          <div class="chart-box" style="height: 300px">
+            <h4>Deposit Per Month</h4>
+            <div class="filter-container">
+              <label for="currency-filter">Currency:</label>
+              <select id="currency-filter" onchange="updateDepositChart()">
+                <option value="all">All</option>
+                <option value="MYR">MYR</option>
+                <option value="IDR">IDR</option>
+                <option value="PHP">PHP</option>
+                <option value="USD">USD</option>
+              </select>
+            </div>
+            <canvas id="depositChart"></canvas>
+          </div>
+
+          <!-- Withdrawal Chart -->
+          <div class="chart-box" style="height: 300px">
+            <h4>Withdrawal Per Month</h4>
+            <div class="filter-container">
+              <label for="withdrawal-filter">Currency:</label>
+              <select id="withdrawal-filter" onchange="updateWithdrawalChart()">
+                <option value="all">All</option>
+                <option value="MYR">MYR</option>
+                <option value="IDR">IDR</option>
+                <option value="PHP">PHP</option>
+                <option value="USD">USD</option>
+              </select>
+            </div>
+            <canvas id="withdrawalChart"></canvas>
+          </div>
+
+          <!-- Donut Chart -->
+          <div class="chart-box" style="height: 300px">
+            <h4>Currency Volume</h4>
+            <canvas id="currencyChart"></canvas>
+          </div>
+        </div>
+        <!-- End of middle-section -->
+
+        <!-- ✅ Bottom Cards: Now outside -->
+        <div class="bottom-cards">
+          <div class="mini-card">
+            <h5>MYR Volume</h5>
+            <div class="mini-value">$500,456,999</div>
+            <div class="mini-badge high">+44%</div>
+          </div>
+          <div class="mini-card">
+            <h5>IDR Volume</h5>
+            <div class="mini-value">$490,764</div>
+            <div class="mini-badge min">+48%</div>
+          </div>
+          <div class="mini-card">
+            <h5>PHP Volume</h5>
+            <div class="mini-value">$100,500,980</div>
+            <div class="mini-badge high">+75%</div>
+          </div>
+          <div class="mini-card">
+            <h5>USD Volume</h5>
+            <div class="mini-value">$300,090,564</div>
+            <div class="mini-badge high">+76%</div>
+          </div>
+          <div class="mini-card">
+            <h5>THB Volume</h5>
+            <div class="mini-value">$190,564</div>
+            <div class="mini-badge min">+36%</div>
+          </div>
+          <div class="mini-card">
+            <h5>VND Volume</h5>
+            <div class="mini-value">$280,564</div>
+            <div class="mini-badge min">+52%</div>
+          </div>
+          <div class="mini-card">
+            <h5>INR Volume</h5>
+            <div class="mini-value">$90,764</div>
+            <div class="mini-badge min">+28%</div>
+          </div>
+          <div class="mini-card">
+            <h5>PKR Volume</h5>
+            <div class="mini-value">$500,980</div>
+            <div class="mini-badge min">+5%</div>
+          </div>
+          <div class="mini-card">
+            <h5>BRL Volume</h5>
+            <div class="mini-value">$30,564</div>
+            <div class="mini-badge low">+16%</div>
+          </div>
+          <div class="mini-card">
+            <h5>MXN Volume</h5>
+            <div class="mini-value">$9,564</div>
+            <div class="mini-badge low">+8%</div>
+          </div>
+        </div>
+
+        <!-- Target Section -->
+        <div class="target-section">
+          <div class="target-box">
+            <h5>MYR Target Volume</h5>
+            <div class="progress-bar orange">
+              <span style="width: 44%"></span>
+            </div>
+            <small>44%</small>
+          </div>
+          <div class="target-box">
+            <h5>IDR Target Volume</h5>
+            <div class="progress-bar orange">
+              <span style="width: 48%"></span>
+            </div>
+            <small>48%</small>
+          </div>
+          <div class="target-box">
+            <h5>PHP Target Volume</h5>
+            <div class="progress-bar green">
+              <span style="width: 75%"></span>
+            </div>
+            <small>75%</small>
+          </div>
+          <div class="target-box">
+            <h5>USD Target Volume</h5>
+            <div class="progress-bar green">
+              <span style="width: 76%"></span>
+            </div>
+            <small>76%</small>
+          </div>
+          <div class="target-box">
+            <h5>THB Target Volume</h5>
+            <div class="progress-bar orange">
+              <span style="width: 36%"></span>
+            </div>
+            <small>36%</small>
+          </div>
+          <div class="target-box">
+            <h5>VND Target Volume</h5>
+            <div class="progress-bar orange">
+              <span style="width: 52%"></span>
+            </div>
+            <small>52%</small>
+          </div>
+          <div class="target-box">
+            <h5>INR Target Volume</h5>
+            <div class="progress-bar red">
+              <span style="width: 28%"></span>
+            </div>
+            <small>28%</small>
+          </div>
+          <div class="target-box">
+            <h5>PKR Target Volume</h5>
+            <div class="progress-bar red">
+              <span style="width: 5%"></span>
+            </div>
+            <small>5%</small>
+          </div>
+          <div class="target-box">
+            <h5>BRL Target Volume</h5>
+            <div class="progress-bar red">
+              <span style="width: 16%"></span>
+            </div>
+            <small>16%</small>
+          </div>
+          <div class="target-box">
+            <h5>MXN Target Volume</h5>
+            <div class="progress-bar red">
+              <span style="width: 8%"></span>
+            </div>
+            <small>8%</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function logout() {
+        alert("You have been logged out.");
+      }
+
+      // Sample data for charts
+      const months = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+      ];
+
+      // Deposit Chart Data (PaymentAsia Blue)
+      const depositData = [
+        12000000, 15000000, 13000000, 16000000, 17000000, 14000000, 18000000,
+        19000000, 32000000, 43000000, 53000000, 43500000,
+      ];
+
+      const depositCtx = document
+        .getElementById("depositChart")
+        .getContext("2d");
+
+      const depositChart = new Chart(depositCtx, {
+        type: "bar", // Vertical bars
+        data: {
+          labels: months,
+          datasets: [
+            {
+              label: "Deposit Amount",
+              data: depositData,
+              backgroundColor: "rgba(0, 51, 153, 0.7)", // PaymentAsia Blue
+              borderColor: "rgba(0, 51, 153, 1)",
+              borderWidth: 1,
+            },
+          ],
+        },
+        options: {
+          // REMOVE indexAxis: "y" para vertical bars
+          responsive: true,
+          maintainAspectRatio: false, // ✅ Let the container dictate size!
+          scales: {
+            x: {
+              title: {
+                display: true,
+                text: "Month", // ✅ Months on horizontal axis
+              },
+            },
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: "Amount", // ✅ Amount on vertical axis
+              },
+            },
+          },
+        },
+      });
+
+      // Withdrawal Chart Data (PaymentAsia Pink)
+      const withdrawalData = [
+        5000000, 7000000, 6500000, 8000000, 6000000, 7500000, 7000000, 8200000,
+        8500000, 9000000, 9500000, 10000000,
+      ];
+
+      const withdrawalCtx = document
+        .getElementById("withdrawalChart")
+        .getContext("2d");
+
+      const withdrawalChart = new Chart(withdrawalCtx, {
+        type: "bar", // Vertical bars
+        data: {
+          labels: months,
+          datasets: [
+            {
+              label: "Withdrawal Amount",
+              data: withdrawalData,
+              backgroundColor: "rgba(230, 0, 126, 0.7)", // PaymentAsia Pink
+              borderColor: "rgba(230, 0, 126, 1)",
+              borderWidth: 1,
+            },
+          ],
+        },
+        options: {
+          // REMOVE indexAxis: "y" para vertical bars
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              title: {
+                display: true,
+                text: "Month",
+              },
+            },
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: "Amount",
+              },
+            },
+          },
+        },
+      });
+
+      // Currency Donut Chart (unchanged but improved)
+      const currencyCtx = document
+        .getElementById("currencyChart")
+        .getContext("2d");
+
+      const currencyChart = new Chart(currencyCtx, {
+        type: "doughnut",
+        data: {
+          labels: [
+            "MYR",
+            "IDR",
+            "PHP",
+            "USD",
+            "THB",
+            "VND",
+            "INR",
+            "PKR",
+            "BRL",
+            "MXN",
+          ],
+          datasets: [
+            {
+              label: "Currency Volume",
+              data: [
+                50045699, 490764000, 100500980, 300090564, 190564, 280564,
+                90764, 500980, 30564, 9564,
+              ],
+              backgroundColor: [
+                "rgba(231,76,60,1)", // Red
+                "rgba(46, 204, 113, 1)", // Green
+                "rgba(243, 156, 18, 1)", // Yellow
+                "rgba(52, 152, 219, 1)", // Blue
+                "rgba(155, 89, 182, 1)", // Purple
+                "rgba(26, 188, 156, 1)", // Teal
+                "rgba(241, 196, 15, 1)", // Gold
+                "rgba(230, 126, 34, 1)", // Orange
+                "rgba(149, 165, 166, 1)", // Gray
+                "rgba(52, 73, 94, 1)",
+              ],
+              borderColor: [
+                "rgba(231, 76, 60, 1)",
+                "rgba(46, 204, 113, 1)",
+                "rgba(243, 156, 18, 1)",
+                "rgba(52, 152, 219, 1)",
+                "rgba(155, 89, 182, 1)",
+                "rgba(26, 188, 156, 1)",
+                "rgba(241, 196, 15, 1)",
+                "rgba(230, 126, 34, 1)",
+                "rgba(149, 165, 166, 1)",
+                "rgba(52, 73, 94, 1)",
+              ],
+              borderWidth: 1,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false, // ✅ Control via CSS
+          plugins: {
+            legend: {
+              position: "left",
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

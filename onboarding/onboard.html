@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PA Onboarding Details</title>
+    <link rel="stylesheet" href="onboard.css" />
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+  />
+</head>
+  </head>
+  <body>
+    <input type="checkbox" id="menu-toggle" />
+    <label for="menu-toggle" class="menu-icon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="menu">
+      <ul>
+        <li>
+          <a href="Desktop/user/dashboard/dashboard.html">📊 Dashboard</a>
+        </li>
+        <li><a href="user/summary.html">📈 Merchant Summary</a></li>
+        <li><a href="user/reports.html">📄 Daily Transaction</a></li>
+        <li><a href="user/midinfo.html">ℹ️ Merchant Info</a></li>
+        <li><a href="user/merchantreg.html">➕ Merchant Registration</a></li>
+        <li><a href="user/onboarding.html">✅ Onboarding</a></li>
+        <li><a href="user/admin.html">⚙️ Admin Panel</a></li>
+      </ul>
+      <div class="logout-container">
+        <button class="logout-button" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="main-content">
+      <!-- Header with Logo -->
+      <header class="header">
+        <div class="logo-container">
+          <h2>Onboarding</h2>
+        </div>
+        <img src="images/palogo3.png" alt="Company Logo" class="logo" />
+      </header>
+      </header>
+      <div class="form-section">
+        <h2 class="form-title">Onboarding Details</h2>
+        <form action="#">
+          <div class="form-grid">
+            <!-- 1st row -->
+            <div class="form-row">
+              <label for="callback-url">Callback URL Set</label>
+              <input
+                type="text"
+                id="callback-url"
+                class="input-field"
+                placeholder="Y or N"
+              />
+            </div>
+            <div class="form-row">
+              <label for="min-max-default">Min/Max Set By Default (Y/N)</label>
+              <input
+                type="text"
+                id="min-max-default"
+                class="input-field"
+                placeholder="Y or N"
+              />
+            </div>
+
+            <!-- 2nd row -->
+            <div class="form-row">
+              <label for="min-deposit">Min Deposit (Local Currency)</label>
+              <input
+                type="number"
+                id="min-deposit"
+                class="input-field"
+                placeholder="Enter minimum deposit"
+              />
+            </div>
+            <div class="form-row">
+              <label for="max-deposit">Max Deposit (Local Currency)</label>
+              <input
+                type="number"
+                id="max-deposit"
+                class="input-field"
+                placeholder="Enter maximum deposit"
+              />
+            </div>
+
+            <!-- 3rd row -->
+            <div class="form-row">
+              <label for="min-payout">Min Payout (Local Currency)</label>
+              <input
+                type="number"
+                id="min-payout"
+                class="input-field"
+                placeholder="Enter minimu payout"
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="max-payout">Max Payout (Local Currency)</label>
+              <input
+                type="number"
+                id="max-payout"
+                class="input-field"
+                placeholder="Enter max payout"
+              />
+            </div>
+            <!-- 4th row -->
+            <div class="form-row">
+              <label for="merchant-token">Merchant Token Corrected (Y/N)</label>
+              <input
+                type="text"
+                id="merchant-token"
+                class="input-field"
+                placeholder="Y or N"
+              />
+            </div>
+            <div class="form-row">
+              <label for="wallet-fixed">Wallet Fixed (Y/N)</label>
+              <input
+                type="text"
+                id="wallet-fixed"
+                class="input-field"
+                placeholder="Y or N"
+              />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn submit-btn">Submit</button>
+            <button type="reset" class="btn cancel-btn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

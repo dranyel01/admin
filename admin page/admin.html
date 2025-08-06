@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merchant Ledger</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="daily.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="menu-toggle" />
+    <label for="menu-toggle" class="menu-icon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="menu">
+      <ul>
+        <li>
+          <a href="dashboard.html">📊 Dashboard</a>
+        </li>
+        <li><a href="midbal.html">📈 Merchant Summary</a></li>
+        <li><a href="daily.html">📄 Daily Transaction</a></li>
+        <li><a href="admin.html">⚙️ Admin Panel</a></li>
+      </ul>
+      <div class="logout-container">
+        <button class="logout-button" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="main-content">
+      <!-- Header with Logo -->
+      <header class="header">
+        <div class="logo-container">
+          <h2>Welcome User,</h2>
+        </div>
+        <img src="images/palogo3.png" alt="Company Logo" class="logo" />
+      </header>
+
+      <div class="container">
+        <div class="header">
+          <h2>User <strong>Management</strong></h2>
+          <div class="buttons">
+            <button class="save"><i class="fas fa-save"></i> Save</button>
+            <button class="add-user">
+              <i class="fas fa-user-plus"></i> Add New User
+            </button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Date Created</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Melbert</td>
+              <td>04/10/2022</td>
+              <td>Admin</td>
+              <td><span class="status active">● Active</span></td>
+              <td class="actions">
+                <div class="action-buttons">
+                  <button class="action-btn settings" title="Settings">
+                    <i class="fas fa-cog"></i>
+                  </button>
+                  <button class="action-btn delete" title="Delete">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>JB</td>
+              <td>05/08/2022</td>
+              <td>Publisher</td>
+              <td><span class="status active">● Active</span></td>
+              <td class="actions">
+                <div class="action-buttons">
+                  <button class="action-btn settings" title="Settings">
+                    <i class="fas fa-cog"></i>
+                  </button>
+                  <button class="action-btn delete" title="Delete">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>Clyde</td>
+              <td>11/05/2015</td>
+              <td>Publisher</td>
+              <td><span class="status active">● Active</span></td>
+              <td class="actions">
+                <div class="action-buttons">
+                  <button class="action-btn settings" title="Settings">
+                    <i class="fas fa-cog"></i>
+                  </button>
+                  <button class="action-btn delete" title="Delete">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>Leynard</td>
+              <td>06/09/2016</td>
+              <td>Editor</td>
+              <td><span class="status active">● Active</span></td>
+              <td class="actions">
+                <div class="action-buttons">
+                  <button class="action-btn settings" title="Settings">
+                    <i class="fas fa-cog"></i>
+                  </button>
+                  <button class="action-btn delete" title="Delete">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>Amvi</td>
+              <td>12/08/2023</td>
+              <td>Editor</td>
+              <td><span class="status active">● Active</span></td>
+              <td class="actions">
+                <div class="action-buttons">
+                  <button class="action-btn settings" title="Settings">
+                    <i class="fas fa-cog"></i>
+                  </button>
+                  <button class="action-btn delete" title="Delete">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>2020-FBS</td>
+              <td>12/08/2020</td>
+              <td>Viewer</td>
+              <td><span class="status active">● Active</span></td>
+              <td class="actions">
+                <div class="action-buttons">
+                  <button class="action-btn settings" title="Settings">
+                    <i class="fas fa-cog"></i>
+                  </button>
+                  <button class="action-btn delete" title="Delete">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>2019-EXNESS</td>
+              <td>12/08/2019</td>
+              <td>Viewer</td>
+              <td><span class="status inactive">● Inactive</span></td>
+              <td class="actions">
+                <div class="action-buttons">
+                  <button class="action-btn settings" title="Settings">
+                    <i class="fas fa-cog"></i>
+                  </button>
+                  <button class="action-btn delete" title="Delete">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>2018-JUNO</td>
+              <td>12/08/2019</td>
+              <td>Viewer</td>
+              <td><span class="status deleted">● Deleted</span></td>
+              <td class="actions">
+                <div class="action-buttons">
+                  <button class="action-btn settings" title="Settings">
+                    <i class="fas fa-cog"></i>
+                  </button>
+                  <button class="action-btn delete" title="Delete">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
